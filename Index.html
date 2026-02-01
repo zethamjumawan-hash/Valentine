@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine Invitation</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Poppins:wght@400;600&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      width: 100%;
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-image: url("resources/heart-bg.jpg"); /* envelope background */
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Envelope Screen */
+    #envelope-container {
+      text-align: center;
+      cursor: pointer;
+    }
+    #envelope-container img {
+      width: 200px;
+    }
+    #envelope-container p {
+      font-family: "Pixelify Sans", sans-serif;
+      font-size: 1.5rem;
+      margin-top: 10px;
+    }
+
+    /* Invitation Screen */
+    #invitation-container {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    section {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FADADD;
+      overflow: hidden;
+    }
+
+    .video-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      width: 100%;
+      height: 100%;
+    }
+
+    .video-background video {
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .container {
+      height: 70%;
+      border: 2px solid black;
+      width: 33%;
+      background: white;
+    }
+
+    .image-box {
+      height: 70%;
+      width: 100%;
+    }
+
+    .actual-image {
+      height: 80%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gif {
+      height: 90%;
+      width: 64%;
+    }
+
+    .text-one {
+      height: 20%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 0.5px solid rgba(0, 0, 0, 0.164);
+    }
+
+    .yes-no {
+      height: 30%;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+    }
+
+    .yes, .no {
+      font-family: "Allura", cursive;
+      font-size: 7vh;
+      font-weight: 550;
+      height: 60%;
+      width: 40%;
+      border: none;
+      cursor: pointer;
+      background-color: #FB607F;
+      box-shadow: 4px 4px 10px black;
+      transition: scale 0.1s ease-in;
+    }
+
+    .yes:hover, .no:hover {
+      opacity: 0.95;
+      scale: 0.95;
+    }
+
+    a {
+      text-decoration: none;
+      font-family: "Allura", cursive;
+      font-size: 7vh;
+      color: black;
+    }
+
+    @media (max-width:1025px) {
+      .container {
+        height: 80%;
+        width: 98%;
+      }
+      .gif {
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background Music -->
+  <audio id="bg-music" loop>
+    <source src="resources/ily.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Envelope Screen -->
+  <div id="envelope-container">
+    <img src="resources/envelope.png" alt="Envelope" id="envelope">
+    <p>♡ Letter for You ♡</p>
+  </div>
+
+  <!-- Invitation Screen -->
+  <div id="invitation-container">
+    <section>
+      <div class="video-background">
+        <video autoplay loop muted playsinline>
+          <source src="resources/heart.webm" type="video/webm">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div class="container">
+        <div class="image-box">
+          <div class="actual-image">
+            <img src="resources/cat-heart.gif" alt="gif" class="gif" id="gif">
+          </div>
+          <div class="text-one">
+            <p style="font-size: 1.4rem;text-align: center;" id="text">
+              will you be my valentine?❤️😘
+            </p>
+          </div>
+        </div>
+        <div class="yes-no">
+          <button class="yes" id="yes">Yes</button>
+          <button class="no" id="no">No</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Envelope click → show invitation + start music
+    const envelopeContainer = document.getElementById("envelope-container");
+    const invitationContainer = document.getElementById("invitation-container");
+    const bgMusic = document.getElementById("bg-music");
+
+    envelopeContainer.addEventListener("click", () => {
+      envelopeContainer.style.display = "none";
+      invitationContainer.style.display = "block";
+      bgMusic.play(); // start music when envelope is opened
+    });
+
+    // Invitation logic
+    const yes = document.querySelector("#yes");
+    const no = document.querySelector("#no");
+    const gif = document.querySelector("#gif");
+    const text = document.querySelector("#text");
+    const vid = document.querySelector("video");
+    let count = 2;
+
+    const gifs = [
+      "resources/cat-heart.gif",
+      "resources/rusure.gif",
+      "resources/3shocked-1.gif",
+      "resources/4.crying.gif",
+      "resources/5.crying.gif",
+      "resources/idc.gif"
+    ];
+
+    gifs.forEach(src => {
+      const img = new Image();
+      img.src = src;
+    });
+
+    no.addEventListener("click", () => {
+      if (count == 2) {
+        gif.src = "resources/rusure.gif";
+        text.innerHTML = "You meant to press YES right?🤨";
+        yes.style.height = "65%";
+        yes.style.width = "60%";
+        no.style.width = "30%";
+        count++;
+      } else if (count == 3) {
+        gif.src = "resources/3shocked-1.gif";
+        text.innerHTML = "Your hand must have slipped right?🥹";
+        yes.style.height = "70%";
+        yes.style.width = "70%";
+        no.style.width = "20%";
+        count++;
+      } else if (count == 4) {
+        gif.src = "resources/4.crying.gif";
+        text.innerHTML = "I'm gonna cry😭";
+        yes.style.height = "80%";
+        yes.style.width = "80%";
+        no.style.fontSize = "4vh";
+        no.style.width = "10%";
+        count++;
+      } else if (count == 5) {
+        gif.src = "resources/5.crying.gif";
+        text.innerHTML = "Pretty Please, my Rhedj Cieldawn🥺😘";
+        yes.style.height = "90%";
+        yes.style.width = "96%";
+        no.style.display = "none";
+      }
+    });
+
+    yes.addEventListener("click", () => {
+      vid.style.display = "block";
+      gif.src = "resources/idc.gif";
+      text.innerHTML = "Cya on 14, babe 😘";
+      yes.innerHTML = '<a href="https://www.instagram.com/gl0__0my/loop.codes/">Message me</a>';
+      yes.style.height = "90%";
+      yes.style.width = "96%";
+      no.style.display = "none";
+      setTimeout(() => {
+        vid.style.display = "none";
+      }, 9000);
+    });
+  </script>
+</body>
+</html>
